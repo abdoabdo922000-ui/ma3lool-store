@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MA3LOOL | Luxury Men's Shoes</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+.logo{font-size:32px;color:#d4af37;font-weight:bold;letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin:0 12px}
+nav a:hover{color:#d4af37}
+.hero{text-align:center;padding:110px 20px;background:linear-gradient(135deg,#171717,#050505)}
+.hero h1{font-size:65px;color:#d4af37;letter-spacing:5px}
+.hero p{font-size:20px;color:#bbb;margin:20px}
+button{background:#d4af37;color:#000;border:0;padding:13px 28px;font-weight:bold;cursor:pointer;border-radius:3px}
+button:hover{background:#fff}
+.section{padding:65px 7%;text-align:center}
+.section h2{color:#d4af37;font-size:32px;margin-bottom:35px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.card{background:#171717;border:1px solid #333;padding:18px;border-radius:6px}
+.card img{width:100%;height:190px;object-fit:cover;background:#222}
+.card h3{margin:17px 0}
+.price{color:#d4af37;margin-bottom:15px}
+.cart{background:#171717;padding:30px;margin:30px auto;max-width:600px}
+.cart h2{color:#d4af37;margin-bottom:15px}
+footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #333}
+@media(max-width:600px){header{flex-direction:column;gap:18px}.hero h1{font-size:42px}nav a{margin:5px;font-size:13px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">MA3LOOL</div>
+<nav>
+<a href="#">الرئيسية</a>
+<a href="#shop">الأحذية</a>
+<a href="#about">من نحن</a>
+<a href="#cart">السلة 🛒</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>MA3LOOL</h1>
+<p>الفخامة تبدأ من خطواتك</p>
+<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
+</section>
+
+<section class="section" id="shop">
+<h2>مجموعة الأحذية الرجالية</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600" alt="حذاء رجالي كلاسيك">
+<h3>حذاء كلاسيك فاخر</h3>
+<p class="price">السعر: 1500 جنيه</p>
+<button onclick="add('حذاء كلاسيك فاخر',1500)">أضف للسلة</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="حذاء رياضي">
+<h3>حذاء رياضي</h3>
+<p class="price">السعر: 1200 جنيه</p>
+<button onclick="add('حذاء رياضي',1200)">أضف للسلة</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1531310197839-ccf54634509e?w=600" alt="حذاء أنيق">
+<h3>حذاء أنيق يومي</h3>
+<p class="price">السعر: 1350 جنيه</p>
+<button onclick="add('حذاء أنيق يومي',1350)">أضف للسلة</button>
+</div>
+
+</div>
+</section>
+
+<section class="cart" id="cart">
+<h2>🛒 سلة المشتريات</h2>
+<div id="items">السلة فارغة</div>
+<h3 id="total">الإجمالي: 0 جنيه</h3>
+<br>
+<button onclick="order()">اطلب عبر واتساب</button>
+</section>
+
+<section class="section" id="about">
+<h2>من نحن</h2>
+<p>MA3LOOL علامة تجارية للأحذية الرجالية، تجمع بين الأناقة والجودة والراحة.</p>
+</section>
+
+<footer>
+<p>© 2026 MA3LOOL - جميع الحقوق محفوظة</p>
+<p>Step Into Timeless Elegance</p>
+</footer>
+
+<script>
+let cart=[];
+function add(name,price){
+cart.push({name,price});
+show();
+}
+function show(){
+let box=document.getElementById('items');
+let total=0;
+box.innerHTML='';
+cart.forEach((p,i)=>{
+total+=p.price;
+box.innerHTML+=`<p>${p.name} - ${p.price} جنيه <button onclick="removeItem(${i})">حذف</button></p><br>`;
+});
+if(cart.length===0)box.innerHTML='السلة فارغة';
+document.getElementById('total').innerText='الإجمالي: '+total+' جنيه';
+}
+function removeItem(i){
+cart.splice(i,1);
+show();
+}
+function order(){
+if(cart.length===0){alert('السلة فارغة');return;}
+let msg='طلب جديد من MA3LOOL:%0A';
+cart.forEach(p=>msg+=p.name+' - '+p.price+' جنيه%0A');
+msg+='الإجمالي: '+cart.reduce((s,p)=>s+p.price,0)+' جنيه';
+window.open('https://wa.me/?text='+msg,'_blank');
+}
+</script>
+
+</body>
+</html>
